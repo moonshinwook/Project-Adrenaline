@@ -52,7 +52,7 @@ void AMyEnemy::UpdateEnemyState(float DeltaTime)
 		return;
 	}
 
-	if (CanSeePlayer())
+	/*if (CanSeePlayer())
 	{
 		if (ContinuousDetectionTime < 0.0f)
 		{
@@ -94,7 +94,7 @@ void AMyEnemy::UpdateEnemyState(float DeltaTime)
 			UE_LOG(LogTemp, Log, TEXT("%s: Alerted -> Suspicious"), *GetName());
 		}
 	}
-	Player->UpdatePlayerState(EnemyState->CurrentAlertState);
+	Player->UpdatePlayerState(EnemyState->CurrentAlertState);*/
 }
 
 // Called every frame

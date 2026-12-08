@@ -7,7 +7,7 @@
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Components/CapsuleComponent.h"
-
+#include "GameFramework/CharacterMovementComponent.h"
 
 AMyPlayer::AMyPlayer()
 {
@@ -44,6 +44,8 @@ void AMyPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 
 }
 
+
+
 bool AMyPlayer::BeginAssassionation()
 {
 	LifeState* PlayerLifeState;
@@ -69,11 +71,11 @@ bool AMyPlayer::BeginAssassionation()
 		return false;
 	}
 
-	if (!CheckAssassinationPath())
+	/*if (!CheckAssassinationPath())
 	{
 		UE_LOG(LogTemp, Warning, TEXT("장애물이 있습니다."));
 		return false;
-	}
+	}*/
 
 	if(*PlayerLifeState == LifeState::Dead || *PlayerStealthState == StealthState::Detected)
 	{
@@ -230,4 +232,6 @@ void AMyPlayer::UpdatePlayerState(AlertState EnemyAlertState)
 		UE_LOG(LogTemp, Log, TEXT("%s: Detected -> Hidden"), *GetName());
 	}
 }
+
+
 
