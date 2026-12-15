@@ -42,10 +42,14 @@ protected:
 	virtual void BeginPlay() override;
 
 public:	
-
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+public:
+	UPROPERTY(BlueprintReadWrite)
+	bool bIsAssassinated = false;
 public:
 	LifeState CurrentLifeState = LifeState::Alive;
 	StealthState CurrentStealthState = StealthState::Hidden;
 	AlertState CurrentAlertState = AlertState::Unaware;
+
+
 };

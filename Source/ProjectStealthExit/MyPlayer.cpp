@@ -17,11 +17,6 @@ AMyPlayer::AMyPlayer()
 	
 }
 
-
-
-
-
-
 void AMyPlayer::BeginPlay()
 {
 	Super::BeginPlay();
@@ -129,10 +124,6 @@ bool AMyPlayer::CanProcessActionInput()
 	}
 
 }
-
-
-
-
 
 bool AMyPlayer::CheckDistanceToEnemy()
 {

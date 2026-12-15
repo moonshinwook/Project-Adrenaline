@@ -4,7 +4,9 @@
 #include "CharacterStateComponent.h"
 #include "MyPlayer.h"
 #include "Kismet/GameplayStatics.h"
-
+#include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 AMyEnemy::AMyEnemy()
 {
@@ -19,6 +21,32 @@ void AMyEnemy::BeginPlay()
 {
 	Super::BeginPlay();
 	Player = Cast<AMyPlayer>(UGameplayStatics::GetPlayerPawn(this, 0));
+}
+
+void AMyEnemy::Markdead()
+{
+	if (!IsValid(CharacterStateComponent))
+	{
+		return;
+	}
+	
+	if (CharacterStateComponent->bIsAssassinated == true)
+	{
+		CharacterStateComponent->CurrentLifeState = LifeState::Dead;
+		UE_LOG(LogTemp, Log, TEXT("Enemy Dead"));
+	}
+}
+
+void AMyEnemy::EnableRagdoll()
+{
+	GetCharacterMovement()->DisableMovement();
+
+	GetCapsuleComponent()->SetCollisionEnabled(
+		ECollisionEnabled::NoCollision);
+
+	GetMesh()->SetCollisionProfileName(TEXT("Ragdoll"));
+
+	GetMesh()->SetSimulatePhysics(true);
 }
 
 bool AMyEnemy::CanSeePlayer() const
@@ -97,6 +125,7 @@ void AMyEnemy::UpdateEnemyState(float DeltaTime)
 	Player->UpdatePlayerState(EnemyState->CurrentAlertState);
 }
 
+
 // Called every frame
 void AMyEnemy::Tick(float DeltaTime)
 {
@@ -110,4 +139,5 @@ void AMyEnemy::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
 }
+
 

@@ -22,9 +22,13 @@ private:
 	TObjectPtr<UCharacterStateComponent> CharacterStateComponent;
 	UPROPERTY()
 	TObjectPtr<AMyPlayer> Player;
-
 	float ContinuousDetectionTime = 0.0f;
 	bool CanSeePlayer() const;
+public:
+	UFUNCTION(BlueprintCallable, Category = "State")
+	void Markdead();
+	UFUNCTION(BlueprintCallable)
+	void EnableRagdoll();
 protected:
 	
 	virtual void BeginPlay() override;
