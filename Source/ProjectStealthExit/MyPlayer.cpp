@@ -39,6 +39,8 @@ void AMyPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 
 }
 
+
+
 bool AMyPlayer::BeginAssassionation()
 {
 	LifeState* PlayerLifeState;
@@ -220,5 +222,12 @@ void AMyPlayer::UpdatePlayerState(AlertState EnemyAlertState)
 		CharacterStateComponent->CurrentStealthState = StealthState::Hidden;
 		UE_LOG(LogTemp, Log, TEXT("%s: Detected -> Hidden"), *GetName());
 	}
+
+
+}
+
+void AMyPlayer::Combat()
+{
+	AMyPlayer player;
 }
 
