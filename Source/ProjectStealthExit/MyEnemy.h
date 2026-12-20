@@ -26,7 +26,7 @@ private:
 	bool CanSeePlayer() const;
 public:
 	UFUNCTION(BlueprintCallable, Category = "State")
-	void Markdead();
+	void MarkDead();
 	UFUNCTION(BlueprintCallable)
 	void EnableRagdoll();
 protected:

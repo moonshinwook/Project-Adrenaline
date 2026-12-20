@@ -23,7 +23,7 @@ void AMyEnemy::BeginPlay()
 	Player = Cast<AMyPlayer>(UGameplayStatics::GetPlayerPawn(this, 0));
 }
 
-void AMyEnemy::Markdead()
+void AMyEnemy::MarkDead()
 {
 	if (!IsValid(CharacterStateComponent))
 	{
@@ -125,15 +125,12 @@ void AMyEnemy::UpdateEnemyState(float DeltaTime)
 	Player->UpdatePlayerState(EnemyState->CurrentAlertState);
 }
 
-
-// Called every frame
 void AMyEnemy::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	UpdateEnemyState(DeltaTime);
 }
 
-// Called to bind functionality to input
 void AMyEnemy::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);

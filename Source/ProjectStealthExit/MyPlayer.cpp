@@ -21,7 +21,7 @@ void AMyPlayer::BeginPlay()
 {
 	Super::BeginPlay();
 	Enemy = Cast<AMyEnemy>(UGameplayStatics::GetActorOfClass(GetWorld(), AMyEnemy::StaticClass()));
-	BeginAssassionation();
+	BeginAssassination();
 
 }
 
@@ -41,7 +41,7 @@ void AMyPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 
 
 
-bool AMyPlayer::BeginAssassionation()
+bool AMyPlayer::BeginAssassination()
 {
 	LifeState* PlayerLifeState;
 	PlayerLifeState = &CharacterStateComponent->CurrentLifeState;
@@ -107,7 +107,7 @@ bool AMyPlayer::SetAssassinationCollisionIgnored(bool Ignore)
 	return true;
 }
 
-void AMyPlayer::EndAssassionation()
+void AMyPlayer::EndAssassination()
 {
 	bIsAssassinating = false;
 	SetAssassinationCollisionIgnored(false);
@@ -226,8 +226,4 @@ void AMyPlayer::UpdatePlayerState(AlertState EnemyAlertState)
 
 }
 
-void AMyPlayer::Combat()
-{
-	AMyPlayer player;
-}
 

@@ -22,11 +22,11 @@ private:
 	TObjectPtr<UCharacterStateComponent> CharacterStateComponent;
 public:
 	UFUNCTION(BlueprintCallable)
-	bool BeginAssassionation();
+	bool BeginAssassination();
 	UFUNCTION(BlueprintCallable)
 	bool SetAssassinationCollisionIgnored(bool Ignore);
 	UFUNCTION(BlueprintCallable)
-	void EndAssassionation();
+	void EndAssassination();
 	UFUNCTION(BlueprintPure)
 	bool CanProcessActionInput();
 public:
