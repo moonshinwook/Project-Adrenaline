@@ -27,7 +27,7 @@ public:
 	bool SetAssassinationCollisionIgnored(bool Ignore);
 	UFUNCTION(BlueprintCallable)
 	void EndAssassination();
-	UFUNCTION(BlueprintPure)
+	UFUNCTION(BlueprintCallable)
 	bool CanProcessActionInput();
 public:
 	bool CheckDistanceToEnemy();
@@ -46,7 +46,6 @@ public:
 	bool bIsAssassinating = false;
 protected:
 	virtual void BeginPlay() override;
-
 public:	
 	virtual void Tick(float DeltaTime) override;
 

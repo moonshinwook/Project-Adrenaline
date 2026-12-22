@@ -24,10 +24,18 @@ enum class AlertState : uint8
 	Alerted
 };
 
+UENUM(BlueprintType)
+enum class EActionState : uint8
+{
+	None,
+	Rolling,
+	Attacking,
+	Assassinating,
+	Stunned
+};
+
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
-
-
 
 class PROJECTSTEALTHEXIT_API UCharacterStateComponent : public UActorComponent
 {
@@ -46,10 +54,21 @@ public:
 public:
 	UPROPERTY(BlueprintReadWrite)
 	bool bIsAssassinated = false;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "State")
+	EActionState CurrentActionState = EActionState::None;
 public:
+	bool IsAlive() const;
+	bool IsDetected() const;
+	bool IsAlerted() const;
+	AlertState GetAlertState() const { return CurrentAlertState; }
+
+	void MarkDead();
+	void SetAlertState(AlertState NewState);
+	void SetStealthState(StealthState NewState);
+
+private:
 	LifeState CurrentLifeState = LifeState::Alive;
 	StealthState CurrentStealthState = StealthState::Hidden;
 	AlertState CurrentAlertState = AlertState::Unaware;
-
 
 };

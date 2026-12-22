@@ -25,16 +25,15 @@ void AMyEnemy::BeginPlay()
 
 void AMyEnemy::MarkDead()
 {
-	if (!IsValid(CharacterStateComponent))
+	if (!IsValid(CharacterStateComponent) ||
+		!CharacterStateComponent->IsAlive())
 	{
 		return;
 	}
-	
-	if (CharacterStateComponent->bIsAssassinated == true)
-	{
-		CharacterStateComponent->CurrentLifeState = LifeState::Dead;
-		UE_LOG(LogTemp, Log, TEXT("Enemy Dead"));
-	}
+
+	CharacterStateComponent->MarkDead();
+
+	EnableRagdoll();
 }
 
 void AMyEnemy::EnableRagdoll()
@@ -70,11 +69,12 @@ void AMyEnemy::UpdateEnemyState(float DeltaTime)
 	}
 
 	UCharacterStateComponent* EnemyState = CharacterStateComponent.Get();
-	UCharacterStateComponent* PlayerCharacterState = IsValid(Player) ? Player->GetCharacterStateComponent() : nullptr;
+	UCharacterStateComponent* PlayerCharacterState = IsValid(Player) 
+		? Player->GetCharacterStateComponent() : nullptr;
 	
 	if (!IsValid(EnemyState) || !IsValid(PlayerCharacterState)
-		|| EnemyState->CurrentLifeState != LifeState::Alive
-		|| PlayerCharacterState->CurrentLifeState != LifeState::Alive)
+		|| !EnemyState->IsAlive()
+		|| !PlayerCharacterState->IsAlive())
 	{
 		ContinuousDetectionTime = 0.0f;
 		return;
@@ -88,15 +88,15 @@ void AMyEnemy::UpdateEnemyState(float DeltaTime)
 		}
 		ContinuousDetectionTime = FMath::Min(ContinuousDetectionTime + DeltaTime, 3.0f);
 
-		if (EnemyState->CurrentAlertState == AlertState::Unaware)
+		if (EnemyState->GetAlertState() == AlertState::Unaware)
 		{
-			EnemyState->CurrentAlertState = AlertState::Suspicious;
+			EnemyState->SetAlertState(AlertState::Suspicious);
 			UE_LOG(LogTemp, Log, TEXT("%s: Unaware -> Suspicious"), *GetName());
 		}
 
-		if (ContinuousDetectionTime >= 3.0f && EnemyState->CurrentAlertState == AlertState::Suspicious)
+		if (ContinuousDetectionTime >= 3.0f && EnemyState->GetAlertState() == AlertState::Suspicious)
 		{
-			EnemyState->CurrentAlertState = AlertState::Alerted;
+			EnemyState->SetAlertState(AlertState::Alerted);
 			UE_LOG(LogTemp, Log, TEXT("%s: Suspicious -> Alerted"), *GetName());
 		}
 	}
@@ -110,19 +110,19 @@ void AMyEnemy::UpdateEnemyState(float DeltaTime)
 		ContinuousDetectionTime = FMath::Max(ContinuousDetectionTime - DeltaTime, -10.0f);
 
 		if (ContinuousDetectionTime <= -10.0f
-			&& EnemyState->CurrentAlertState != AlertState::Unaware)
+			&& EnemyState->GetAlertState() != AlertState::Unaware)
 		{
-			EnemyState->CurrentAlertState = AlertState::Unaware;
+			EnemyState->SetAlertState(AlertState::Unaware);
 			UE_LOG(LogTemp, Log, TEXT("%s: -> Unaware"), *GetName());
 		}
 		else if (ContinuousDetectionTime <= -5.0f
-			&& EnemyState->CurrentAlertState == AlertState::Alerted)
+			&& EnemyState->IsAlerted())
 		{
-			EnemyState->CurrentAlertState = AlertState::Suspicious;
+			EnemyState->SetAlertState(AlertState::Suspicious);
 			UE_LOG(LogTemp, Log, TEXT("%s: Alerted -> Suspicious"), *GetName());
 		}
 	}
-	Player->UpdatePlayerState(EnemyState->CurrentAlertState);
+	Player->UpdatePlayerState(EnemyState->GetAlertState());
 }
 
 void AMyEnemy::Tick(float DeltaTime)

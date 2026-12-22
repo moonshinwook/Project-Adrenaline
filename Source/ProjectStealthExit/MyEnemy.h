@@ -19,12 +19,12 @@ public:
 	AMyEnemy();
 private:
 	UPROPERTY()
-	TObjectPtr<UCharacterStateComponent> CharacterStateComponent;
-	UPROPERTY()
 	TObjectPtr<AMyPlayer> Player;
 	float ContinuousDetectionTime = 0.0f;
 	bool CanSeePlayer() const;
 public:
+	UPROPERTY()
+	TObjectPtr<UCharacterStateComponent> CharacterStateComponent;
 	UFUNCTION(BlueprintCallable, Category = "State")
 	void MarkDead();
 	UFUNCTION(BlueprintCallable)
@@ -35,6 +35,7 @@ protected:
 
 public:
 	void UpdateEnemyState(float DeltaTime);
+
 public:	
 	
 	virtual void Tick(float DeltaTime) override;

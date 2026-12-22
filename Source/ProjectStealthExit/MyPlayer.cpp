@@ -21,7 +21,6 @@ void AMyPlayer::BeginPlay()
 {
 	Super::BeginPlay();
 	Enemy = Cast<AMyEnemy>(UGameplayStatics::GetActorOfClass(GetWorld(), AMyEnemy::StaticClass()));
-	BeginAssassination();
 
 }
 
@@ -43,12 +42,12 @@ void AMyPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 
 bool AMyPlayer::BeginAssassination()
 {
-	LifeState* PlayerLifeState;
-	PlayerLifeState = &CharacterStateComponent->CurrentLifeState;
-	StealthState* PlayerStealthState;
-	PlayerStealthState = &CharacterStateComponent->CurrentStealthState;
+	if (!IsValid(Enemy) || !IsValid(Enemy->CharacterStateComponent) || !Enemy->CharacterStateComponent->IsAlive())
+	{
+		return false;
+	}
 
-	if (bIsAssassinating == true)
+	if (bIsAssassinating || CharacterStateComponent->CurrentActionState != EActionState::None)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("암살 중 상태라 차단"));
 		return false; 
@@ -72,7 +71,7 @@ bool AMyPlayer::BeginAssassination()
 		return false;
 	}
 
-	if(*PlayerLifeState == LifeState::Dead || *PlayerStealthState == StealthState::Detected)
+	if (!CharacterStateComponent->IsAlive() || CharacterStateComponent->IsDetected())
 	{
 		UE_LOG(LogTemp, Warning, TEXT("플레이어 상태가 사망 또는 발각 상태라 암살 불가"));
 		return false;
@@ -80,6 +79,7 @@ bool AMyPlayer::BeginAssassination()
 
 	UE_LOG(LogTemp, Warning, TEXT("암살 시작 통과"));
 	bIsAssassinating = true;
+	CharacterStateComponent->CurrentActionState = EActionState::Assassinating;
 	SetAssassinationCollisionIgnored(true);
 	bUseControllerRotationYaw = false;
 
@@ -110,21 +110,19 @@ bool AMyPlayer::SetAssassinationCollisionIgnored(bool Ignore)
 void AMyPlayer::EndAssassination()
 {
 	bIsAssassinating = false;
+	if (CharacterStateComponent->CurrentActionState == EActionState::Assassinating)
+	{
+		CharacterStateComponent->CurrentActionState = EActionState::None;
+	}
 	SetAssassinationCollisionIgnored(false);
 	bUseControllerRotationYaw = true;
 }
 
 bool AMyPlayer::CanProcessActionInput()
 {
-	if (bIsAssassinating == true)
-	{
-		return false;
-	}
-	else
-	{
-		return true;
-	}
-
+	return CharacterStateComponent->IsAlive()
+		&& CharacterStateComponent->CurrentActionState
+		== EActionState::None;
 }
 
 bool AMyPlayer::CheckDistanceToEnemy()
@@ -204,26 +202,23 @@ bool AMyPlayer::CheckAssassinationPath()
 void AMyPlayer::UpdatePlayerState(AlertState EnemyAlertState)
 {
 	if (!IsValid(CharacterStateComponent)
-		|| CharacterStateComponent->CurrentLifeState != LifeState::Alive)
+		|| !CharacterStateComponent->IsAlive())
 	{
 		return;
 	}
 	
 	if (EnemyAlertState == AlertState::Alerted)
 	{
-		if (CharacterStateComponent->CurrentStealthState != StealthState::Detected)
+		if (!CharacterStateComponent->IsDetected())
 		{
-			CharacterStateComponent->CurrentStealthState = StealthState::Detected;
+			CharacterStateComponent->SetStealthState(StealthState::Detected);
 			UE_LOG(LogTemp, Log, TEXT("%s: Hidden -> Detected"), *GetName());
 		}
 	}
-	else if (CharacterStateComponent->CurrentStealthState != StealthState::Hidden)
+	else if (CharacterStateComponent->IsDetected())
 	{
-		CharacterStateComponent->CurrentStealthState = StealthState::Hidden;
+		CharacterStateComponent->SetStealthState(StealthState::Hidden);
 		UE_LOG(LogTemp, Log, TEXT("%s: Detected -> Hidden"), *GetName());
 	}
-
-
 }
-
 

@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
 #include "CharacterStateComponent.h"
@@ -8,7 +8,7 @@ UCharacterStateComponent::UCharacterStateComponent()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bCanEverTick = false;
 
 	// ...
 }
@@ -29,6 +29,36 @@ void UCharacterStateComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
-	// ...
+	
+}
+
+bool UCharacterStateComponent::IsAlive() const
+{
+	return CurrentLifeState == LifeState::Alive;
+}
+
+bool UCharacterStateComponent::IsDetected() const
+{
+	return CurrentStealthState == StealthState::Detected;
+}
+
+bool UCharacterStateComponent::IsAlerted() const
+{
+	return CurrentAlertState == AlertState::Alerted;
+}
+
+void UCharacterStateComponent::MarkDead()
+{
+	CurrentLifeState = LifeState::Dead;
+}
+
+void UCharacterStateComponent::SetAlertState(AlertState NewState)
+{
+	CurrentAlertState = NewState;
+}
+
+void UCharacterStateComponent::SetStealthState(StealthState NewState)
+{
+	CurrentStealthState = NewState;
 }
 
