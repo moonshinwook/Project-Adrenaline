@@ -88,15 +88,15 @@ void AMyEnemy::UpdateEnemyState(float DeltaTime)
 		}
 		ContinuousDetectionTime = FMath::Min(ContinuousDetectionTime + DeltaTime, 3.0f);
 
-		if (EnemyState->GetAlertState() == AlertState::Unaware)
+		if (EnemyState->GetAlertState() == EAlertState::Unaware)
 		{
-			EnemyState->SetAlertState(AlertState::Suspicious);
+			EnemyState->SetAlertState(EAlertState::Suspicious);
 			UE_LOG(LogTemp, Log, TEXT("%s: Unaware -> Suspicious"), *GetName());
 		}
 
-		if (ContinuousDetectionTime >= 3.0f && EnemyState->GetAlertState() == AlertState::Suspicious)
+		if (ContinuousDetectionTime >= 3.0f && EnemyState->GetAlertState() == EAlertState::Suspicious)
 		{
-			EnemyState->SetAlertState(AlertState::Alerted);
+			EnemyState->SetAlertState(EAlertState::Alerted);
 			UE_LOG(LogTemp, Log, TEXT("%s: Suspicious -> Alerted"), *GetName());
 		}
 	}
@@ -110,15 +110,15 @@ void AMyEnemy::UpdateEnemyState(float DeltaTime)
 		ContinuousDetectionTime = FMath::Max(ContinuousDetectionTime - DeltaTime, -10.0f);
 
 		if (ContinuousDetectionTime <= -10.0f
-			&& EnemyState->GetAlertState() != AlertState::Unaware)
+			&& EnemyState->GetAlertState() != EAlertState::Unaware)
 		{
-			EnemyState->SetAlertState(AlertState::Unaware);
+			EnemyState->SetAlertState(EAlertState::Unaware);
 			UE_LOG(LogTemp, Log, TEXT("%s: -> Unaware"), *GetName());
 		}
 		else if (ContinuousDetectionTime <= -5.0f
 			&& EnemyState->IsAlerted())
 		{
-			EnemyState->SetAlertState(AlertState::Suspicious);
+			EnemyState->SetAlertState(EAlertState::Suspicious);
 			UE_LOG(LogTemp, Log, TEXT("%s: Alerted -> Suspicious"), *GetName());
 		}
 	}

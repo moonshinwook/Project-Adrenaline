@@ -5,19 +5,19 @@
 #include "Components/ActorComponent.h"
 #include "CharacterStateComponent.generated.h"
 
-enum class LifeState : uint8
+enum class ELifeState : uint8
 {
 	Alive,
 	Dead
 };
 
-enum class StealthState : uint8
+enum class EStealthState : uint8
 {
 	Hidden,
 	Detected
 };
 
-enum class AlertState : uint8
+enum class EAlertState : uint8
 {
 	Unaware,
 	Suspicious,
@@ -60,15 +60,15 @@ public:
 	bool IsAlive() const;
 	bool IsDetected() const;
 	bool IsAlerted() const;
-	AlertState GetAlertState() const { return CurrentAlertState; }
+	EAlertState GetAlertState() const { return CurrentAlertState; }
 
 	void MarkDead();
-	void SetAlertState(AlertState NewState);
-	void SetStealthState(StealthState NewState);
+	void SetAlertState(EAlertState NewState);
+	void SetStealthState(EStealthState NewState);
 
 private:
-	LifeState CurrentLifeState = LifeState::Alive;
-	StealthState CurrentStealthState = StealthState::Hidden;
-	AlertState CurrentAlertState = AlertState::Unaware;
+	ELifeState CurrentLifeState = ELifeState::Alive;
+	EStealthState CurrentStealthState = EStealthState::Hidden;
+	EAlertState CurrentAlertState = EAlertState::Unaware;
 
 };

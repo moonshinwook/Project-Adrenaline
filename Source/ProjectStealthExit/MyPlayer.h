@@ -34,7 +34,7 @@ public:
 	bool CheckAssassinationAngle();
 	bool CheckAssassinationAngle(const AMyEnemy* TargetEnemy, bool& bOutAngleValid) const;
 	bool CheckAssassinationPath();
-	void UpdatePlayerState(AlertState EnemyAlertState);
+	void UpdatePlayerState(EAlertState EnemyAlertState);
 	UCharacterStateComponent* GetCharacterStateComponent() const { return CharacterStateComponent.Get(); }
 protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Assassination", meta = (ClampMin = "0.0"))

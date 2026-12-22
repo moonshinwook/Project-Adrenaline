@@ -199,7 +199,7 @@ bool AMyPlayer::CheckAssassinationPath()
 	return !bBlocked;
 }
 
-void AMyPlayer::UpdatePlayerState(AlertState EnemyAlertState)
+void AMyPlayer::UpdatePlayerState(EAlertState EnemyAlertState)
 {
 	if (!IsValid(CharacterStateComponent)
 		|| !CharacterStateComponent->IsAlive())
@@ -207,17 +207,17 @@ void AMyPlayer::UpdatePlayerState(AlertState EnemyAlertState)
 		return;
 	}
 	
-	if (EnemyAlertState == AlertState::Alerted)
+	if (EnemyAlertState == EAlertState::Alerted)
 	{
 		if (!CharacterStateComponent->IsDetected())
 		{
-			CharacterStateComponent->SetStealthState(StealthState::Detected);
+			CharacterStateComponent->SetStealthState(EStealthState::Detected);
 			UE_LOG(LogTemp, Log, TEXT("%s: Hidden -> Detected"), *GetName());
 		}
 	}
 	else if (CharacterStateComponent->IsDetected())
 	{
-		CharacterStateComponent->SetStealthState(StealthState::Hidden);
+		CharacterStateComponent->SetStealthState(EStealthState::Hidden);
 		UE_LOG(LogTemp, Log, TEXT("%s: Detected -> Hidden"), *GetName());
 	}
 }

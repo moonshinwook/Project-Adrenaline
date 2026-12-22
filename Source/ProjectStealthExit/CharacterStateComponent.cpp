@@ -34,30 +34,30 @@ void UCharacterStateComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 
 bool UCharacterStateComponent::IsAlive() const
 {
-	return CurrentLifeState == LifeState::Alive;
+	return CurrentLifeState == ELifeState::Alive;
 }
 
 bool UCharacterStateComponent::IsDetected() const
 {
-	return CurrentStealthState == StealthState::Detected;
+	return CurrentStealthState == EStealthState::Detected;
 }
 
 bool UCharacterStateComponent::IsAlerted() const
 {
-	return CurrentAlertState == AlertState::Alerted;
+	return CurrentAlertState == EAlertState::Alerted;
 }
 
 void UCharacterStateComponent::MarkDead()
 {
-	CurrentLifeState = LifeState::Dead;
+	CurrentLifeState = ELifeState::Dead;
 }
 
-void UCharacterStateComponent::SetAlertState(AlertState NewState)
+void UCharacterStateComponent::SetAlertState(EAlertState NewState)
 {
 	CurrentAlertState = NewState;
 }
 
-void UCharacterStateComponent::SetStealthState(StealthState NewState)
+void UCharacterStateComponent::SetStealthState(EStealthState NewState)
 {
 	CurrentStealthState = NewState;
 }
