@@ -65,7 +65,17 @@ public:
 	void MarkDead();
 	void SetAlertState(EAlertState NewState);
 	void SetStealthState(EStealthState NewState);
+public:
+	bool CanStartAction() const;
 
+	bool TryBeginAction(EActionState NewActionState);
+
+	void EndAction(EActionState ExpectedActionState);
+
+	EActionState GetActionState() const
+	{
+		return CurrentActionState;
+	}
 private:
 	ELifeState CurrentLifeState = ELifeState::Alive;
 	EStealthState CurrentStealthState = EStealthState::Hidden;

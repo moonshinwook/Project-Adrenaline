@@ -7,7 +7,7 @@
 #include "MyPlayer.generated.h"
 
 class UCharacterStateComponent;
-
+class UCombatComponent;
 class AMyEnemy;
 
 UCLASS()
@@ -20,6 +20,10 @@ public:
 private:
 	UPROPERTY()
 	TObjectPtr<UCharacterStateComponent> CharacterStateComponent;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly,
+		Category = "Combat",
+		meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UCombatComponent> CombatComponent;
 public:
 	UFUNCTION(BlueprintCallable)
 	bool BeginAssassination();
