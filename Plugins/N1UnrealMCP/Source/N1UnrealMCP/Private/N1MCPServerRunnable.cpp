@@ -25,11 +25,22 @@ FN1MCPClientRunnable::FN1MCPClientRunnable(FSocket* InSocket, FOnMCPCommandRecei
 
 FN1MCPClientRunnable::~FN1MCPClientRunnable()
 {
+	// The listener joins the client thread before releasing its socket.
+	if (ClientSocket)
+	{
+		ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM)->DestroySocket(ClientSocket);
+		ClientSocket = nullptr;
+	}
 }
 
 void FN1MCPClientRunnable::Stop()
 {
 	bShouldRun = false;
+	// Wake a client blocked in Recv or Send before waiting for its thread.
+	if (ClientSocket)
+	{
+		ClientSocket->Shutdown(ESocketShutdownMode::ReadWrite);
+	}
 }
 
 uint32 FN1MCPClientRunnable::Run()
@@ -41,6 +52,13 @@ uint32 FN1MCPClientRunnable::Run()
 
 	while (bShouldRun)
 	{
+		// A pending blocking recv can outlive shutdown on Windows. Bound the
+		// idle wait and only read when the single reader has data or EOF.
+		if (!ClientSocket->Wait(ESocketWaitConditions::WaitForRead, FTimespan::FromMilliseconds(100)))
+		{
+			continue;
+		}
+		if (!bShouldRun) break;
 		int32 BytesRead = 0;
 		if (!ClientSocket->Recv(RecvBuffer, sizeof(RecvBuffer) - 1, BytesRead))
 		{
@@ -63,7 +81,7 @@ uint32 FN1MCPClientRunnable::Run()
 		MessageBuffer += FString(Converter.Length(), Converter.Get());
 
 		FString Line;
-		while (MessageBuffer.Split(TEXT("\n"), &Line, &MessageBuffer))
+		while (bShouldRun && MessageBuffer.Split(TEXT("\n"), &Line, &MessageBuffer))
 		{
 			Line.TrimStartAndEndInline();
 			if (Line.IsEmpty()) continue;
@@ -154,7 +172,19 @@ void FN1MCPClientRunnable::ProcessMessage(const FString& Message)
 
 	// WaitFor로 타임아웃 처리
 	TSharedPtr<FJsonObject> Result;
-	if (Future.WaitFor(FTimespan::FromMilliseconds(TimeoutMs)))
+	const double Deadline = FPlatformTime::Seconds() + TimeoutMs / 1000.0;
+	while (bShouldRun && !Future.IsReady())
+	{
+		const double Remaining = Deadline - FPlatformTime::Seconds();
+		if (Remaining <= 0.0) break;
+		Future.WaitFor(FTimespan::FromSeconds(FMath::Min(Remaining, 0.05)));
+	}
+	if (!bShouldRun)
+	{
+		*bCancelled = true;
+		return;
+	}
+	if (Future.IsReady())
 	{
 		Result = Future.Get();
 	}
@@ -251,8 +281,8 @@ FN1MCPServerRunnable::~FN1MCPServerRunnable()
 
 void FN1MCPServerRunnable::Stop()
 {
+	// Only Run owns ClientSessions and joins workers after the accept loop.
 	bShouldRun = false;
-	StopAllClients();
 }
 
 uint32 FN1MCPServerRunnable::Run()
@@ -335,8 +365,6 @@ uint32 FN1MCPServerRunnable::Run()
 
 void FN1MCPServerRunnable::CleanupFinishedClients()
 {
-	ISocketSubsystem* SocketSubsystem = ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM);
-
 	for (int32 i = ClientSessions.Num() - 1; i >= 0; --i)
 	{
 		if (ClientSessions[i].Runnable && ClientSessions[i].Runnable->IsFinished())
