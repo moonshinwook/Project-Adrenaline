@@ -8,6 +8,7 @@
 
 class UCharacterStateComponent;
 class AMyPlayer;
+class UHealthComponent;
 
 UCLASS()
 class PROJECTSTEALTHEXIT_API AMyEnemy : public ACharacter
@@ -22,6 +23,11 @@ private:
 	TObjectPtr<AMyPlayer> Player;
 	float ContinuousDetectionTime = 0.0f;
 	bool CanSeePlayer() const;
+private:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly,
+		Category = "Health",
+		meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UHealthComponent> HealthComponent;
 public:
 	UPROPERTY()
 	TObjectPtr<UCharacterStateComponent> CharacterStateComponent;

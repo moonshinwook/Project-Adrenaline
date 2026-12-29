@@ -7,14 +7,14 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
-
+#include "HealthComponent.h"
 
 AMyEnemy::AMyEnemy()
 {
  	
 	PrimaryActorTick.bCanEverTick = true;
 	CharacterStateComponent = CreateDefaultSubobject<UCharacterStateComponent>(TEXT("적 상태"));
-
+	HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("HealthComponent"));
 }
 
 

@@ -6,20 +6,20 @@
 #include "Kismet/GameplayStatics.h"
 #include "Components/CapsuleComponent.h"
 #include "CombatComponent.h"
+#include "HealthComponent.h"
 
 AMyPlayer::AMyPlayer()
 {
- 	
 	PrimaryActorTick.bCanEverTick = true;
 	CharacterStateComponent = CreateDefaultSubobject<UCharacterStateComponent>(TEXT("플레이어 상태"));
 	CombatComponent = CreateDefaultSubobject<UCombatComponent>(TEXT("CombatComponent"));
+	HealthComponent =CreateDefaultSubobject<UHealthComponent>(TEXT("HealthComponent"));
 }
 
 void AMyPlayer::BeginPlay()
 {
 	Super::BeginPlay();
 	Enemy = Cast<AMyEnemy>(UGameplayStatics::GetActorOfClass(GetWorld(), AMyEnemy::StaticClass()));
-
 }
 
 

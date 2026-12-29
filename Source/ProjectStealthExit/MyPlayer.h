@@ -9,6 +9,7 @@
 class UCharacterStateComponent;
 class UCombatComponent;
 class AMyEnemy;
+class UHealthComponent;
 
 UCLASS()
 class PROJECTSTEALTHEXIT_API AMyPlayer : public ACharacter
@@ -24,6 +25,11 @@ private:
 		Category = "Combat",
 		meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UCombatComponent> CombatComponent;
+private:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly,
+		Category = "Health",
+		meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UHealthComponent> HealthComponent;
 public:
 	UFUNCTION(BlueprintCallable)
 	bool BeginAssassination();
