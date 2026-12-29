@@ -16,7 +16,7 @@
 
 
 ## 03. 핵심 구현 기능
-- Gun-Fu 전투 시스템
+- Gun-Fu 전투 시스템\
 Motion Warping과 Animation Montage를 활용한 공격 대상 위치에 따라 플레이어가 이동하고 연속 공격을 수행하는 전투 시스템 구현
 
 주요 기능 
