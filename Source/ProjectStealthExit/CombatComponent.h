@@ -65,5 +65,9 @@ private:
         Category = "Combat|Combo",
         meta = (AllowPrivateAccess = "true"))
     bool bAttackBuffered = false;
-		
+public:
+    int32 GetCurrentAttackIndex() const
+    {
+        return CurrentAttackIndex;
+    }
 };

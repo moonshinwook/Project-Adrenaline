@@ -54,5 +54,20 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+public:
+	UFUNCTION(BlueprintCallable, Category = "Combat|MotionWarping")
+	bool GetAttackWarpTransform(
+		FVector& OutLocation,
+		FRotator& OutRotation
+	);
 
+protected:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly,
+		Category = "Combat|MotionWarping")
+	TArray<FVector> AttackWarpOffsets =
+	{
+		FVector(75.f, 0.f, 0.f), 
+		FVector(75.f, 0.f, 0.f), 
+		FVector(75.f, 0.f, 0.f)  
+	};
 };

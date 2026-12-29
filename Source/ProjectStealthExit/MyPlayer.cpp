@@ -36,6 +36,44 @@ void AMyPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 
 }
 
+bool AMyPlayer::GetAttackWarpTransform(FVector& OutLocation, FRotator& OutRotation)
+{
+	OutLocation = GetActorLocation();
+	OutRotation = GetActorRotation();
+
+	if (!IsValid(Enemy) ||
+		!IsValid(Enemy->CharacterStateComponent) ||
+		!Enemy->CharacterStateComponent->IsAlive())
+	{
+		return false;
+	}
+
+	const FVector PlayerLocation = GetActorLocation();
+	const FVector EnemyLocation = Enemy->GetActorLocation();
+
+	FVector Direction = EnemyLocation - PlayerLocation;
+	Direction.Z = 0.0f;
+
+	if (!Direction.Normalize())
+	{
+		return false;
+	}
+	const int32 Index = CombatComponent->GetCurrentAttackIndex() - 1;
+
+	if (!AttackWarpOffsets.IsValidIndex(Index))
+	{
+		return false;
+	}
+
+	OutLocation = EnemyLocation
+		- Direction * AttackWarpOffsets[Index].X;
+	OutLocation.Z = PlayerLocation.Z;
+
+	OutRotation = Direction.Rotation();
+
+	return true;
+}
+
 
 
 bool AMyPlayer::BeginAssassination()
